@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You, Debjani | Rose Day</title>
+    <style>
+        :root {
+            --primary: #ff2d55;
+            --glow: rgba(255, 45, 85, 0.5);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #050101;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Ambient Background Glow */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        /* Cinematic Particles */
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.3;
+            animation: float-up linear infinite;
+        }
+
+        @keyframes float-up {
+            to { transform: translateY(-100vh) translateX(20px); opacity: 0; }
+        }
+
+        /* Premium Glass Card */
+        .card {
+            background: rgba(15, 5, 5, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 40px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 20px var(--glow);
+            max-width: 400px;
+            z-index: 10;
+            position: relative;
+            animation: card-entry 1.5s ease-out;
+        }
+
+        @keyframes card-entry {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .rose-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .rose {
+            font-size: 70px;
+            filter: drop-shadow(0 0 15px var(--primary));
+            animation: heart-beat 2s infinite;
+            display: block;
+        }
+
+        @keyframes heart-beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            color: white;
+            font-size: 28px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            text-shadow: 0 0 10px var(--glow);
+        }
+
+        .romantic-note {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #e0e0e0;
+            text-align: center;
+            min-height: 120px;
+        }
+
+        /* Typing cursor effect */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--primary);
+            margin-left: 3px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--primary);
+            opacity: 0.8;
+        }
+
+        /* Premium Petals */
+        .petal {
+            position: absolute;
+            background: linear-gradient(to bottom right, #ff4d6d, #800000);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.8;
+            z-index: 5;
+            animation: falling-cinematic linear infinite;
+        }
+
+        @keyframes falling-cinematic {
+            0% { transform: translateY(-10vh) rotate(0deg) scale(0.5); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg) scale(1); opacity: 0; }
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: rgba(255,255,255,0.4);
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body onclick="startExperience()">
+
+    <div id="particles"></div>
+    <div id="petals"></div>
+
+    <div class="card">
+        <div class="rose-container">
+            <span class="rose">🌹</span>
+        </div>
+        <h1>Happy Rose Day</h1>
+        
+        <div class="romantic-note" id="typewriter"></div>
+        <span class="cursor"></span>
+
+        <div class="footer">— Subha</div>
+        <div class="click-hint">Click anywhere for magic ✨</div>
+    </div>
+
+    <audio id="music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const text = "Ami sotti khub boka, tai na? Tomar oi sundor story-ta nijer hathe delete kore dilam... ami bujhte parini je ota amar kache koto dami chilo. Jani tumi khub rage acho, ar tomar rag-ta ekdom thik. Kintu biswas koro, tomay kosto deoa amar uddeshyo chilo na. Ami oi harano muhurto-ta abar fire pete chai. Rose Day-te amar ei chotto bhulta ki khoma kora jay na, Debjani? ❤️";
+        let i = 0;
+        let started = false;
+
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        function startExperience() {
+            if(!started) {
+                document.getElementById('music').play();
+                document.querySelector('.click-hint').style.display = 'none';
+                typeWriter();
+                started = true;
+            }
+        }
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.animationDuration = Math.random() * 4 + 4 + 's';
+            document.getElementById('petals').appendChild(petal);
+            setTimeout(() => petal.remove(), 8000);
+        }
+
+        function createParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = '100vh';
+            const size = Math.random() * 4 + 'px';
+            p.style.width = size;
+            p.style.height = size;
+            p.style.animationDuration = Math.random() * 5 + 5 + 's';
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => p.remove(), 10000);
+        }
+
+        setInterval(createPetal, 400);
+        setInterval(createParticle, 200);
+    </script>
+</body>
+</html>
